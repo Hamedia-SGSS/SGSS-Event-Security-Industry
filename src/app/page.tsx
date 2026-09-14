@@ -48,8 +48,8 @@ export default function EventSecurityPage() {
       <section className={styles.hero} id="hero">
         <div className={styles.heroBg}>
           <Image
-            src="/event_security_hero.png"
-            alt="Secure Guard officer standing alert at a major event venue during twilight with lights reflecting off surfaces"
+            src="https://cms.secureguardservices.com/wp-content/uploads/2026/09/evnt1.png"
+            alt="Secure Guard event security officers on duty at venue"
             fill
             className={styles.heroBgImg}
             priority
@@ -140,7 +140,7 @@ export default function EventSecurityPage() {
           <div className={styles.addonGrid}>
             <div className={styles.addonImageCol}>
               <Image 
-                src="/event_security_patrol.png" 
+                src="https://cms.secureguardservices.com/wp-content/uploads/2026/09/evnt2.png" 
                 alt="Secure Guard event security officer monitoring access control at a premium event venue" 
                 width={600} 
                 height={500} 
