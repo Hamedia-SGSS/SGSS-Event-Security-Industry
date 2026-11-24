@@ -3,32 +3,33 @@ import styles from "./page.module.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PreFooterCTA } from "@/components/PreFooterCTA";
+import { ShieldIcon, type ShieldIconName } from "@/components/ShieldIcon";
 
 // Reusable icons for situations and fits
-const situations = [
-  { icon: "🎫", title: "Entry Control", desc: "Managing check-in lines, verifying tickets or invitations, and checking credentials at entrance points." },
-  { icon: "👥", title: "Crowd Management", desc: "Monitoring guest movement, preventing bottlenecks, and ensuring safe crowd flow throughout the venue." },
-  { icon: "🚗", title: "Parking Lot Monitoring", desc: "Patrolling parking areas and structures to prevent vehicle break-ins, theft, and traffic congestion." },
-  { icon: "👑", title: "VIP Protection", desc: "Securing green rooms, private lounges, and stage areas to shield VIP guests and performers." },
-  { icon: "🚚", title: "Vendor Access Control", desc: "Verifying credentials, overseeing load-ins/load-outs, and managing delivery traffic at designated gates." },
-  { icon: "🍺", title: "Alcohol-Related Issues", desc: "De-escalating guest behavior, verifying IDs, and managing intoxication or rowdiness professionally." },
-  { icon: "🗣️", title: "Guest Disputes", desc: "Defusing disagreements and verbal disputes politely and quickly before they disrupt other guests." },
-  { icon: "🎒", title: "Bag Check Support", desc: "Assisting at checkpoints with bag inspections, metal detectors, and screening for restricted items." },
-  { icon: "🚨", title: "Emergency Response", desc: "Coordinating with medical or local emergency response teams and executing evacuation plans if required." },
-  { icon: "🌌", title: "Post-Event Crowd Dispersal", desc: "Guiding guests safely toward exits, rideshare zones, public transit, and parking areas as the event wraps up." },
+const situations: { icon: ShieldIconName; title: string; desc: string }[] = [
+  { icon: "ticket", title: "Entry Control", desc: "Managing check-in lines, verifying tickets or invitations, and checking credentials at entrance points." },
+  { icon: "crowd", title: "Crowd Management", desc: "Monitoring guest movement, preventing bottlenecks, and ensuring safe crowd flow throughout the venue." },
+  { icon: "car", title: "Parking Lot Monitoring", desc: "Patrolling parking areas and structures to prevent vehicle break-ins, theft, and traffic congestion." },
+  { icon: "vip", title: "VIP Protection", desc: "Securing green rooms, private lounges, and stage areas to shield VIP guests and performers." },
+  { icon: "truck", title: "Vendor Access Control", desc: "Verifying credentials, overseeing load-ins/load-outs, and managing delivery traffic at designated gates." },
+  { icon: "alcohol", title: "Alcohol-Related Issues", desc: "De-escalating guest behavior, verifying IDs, and managing intoxication or rowdiness professionally." },
+  { icon: "disputes", title: "Guest Disputes", desc: "Defusing disagreements and verbal disputes politely and quickly before they disrupt other guests." },
+  { icon: "bag", title: "Bag Check Support", desc: "Assisting at checkpoints with bag inspections, metal detectors, and screening for restricted items." },
+  { icon: "alert", title: "Emergency Response", desc: "Coordinating with medical or local emergency response teams and executing evacuation plans if required." },
+  { icon: "dispersal", title: "Post-Event Crowd Dispersal", desc: "Guiding guests safely toward exits, rideshare zones, public transit, and parking areas as the event wraps up." },
 ];
 
-const properties = [
-  { icon: "💼", label: "Corporate Events" },
-  { icon: "🏡", label: "Private Events" },
-  { icon: "🎤", label: "Concerts" },
-  { icon: "🎪", label: "Festivals" },
-  { icon: "⚽", label: "Sporting Events" },
-  { icon: "🌳", label: "Community Events" },
-  { icon: "🎬", label: "Red Carpet Events" },
-  { icon: "🎗️", label: "Fundraisers" },
-  { icon: "🏛️", label: "Conventions" },
-  { icon: "⛺", label: "Temporary Venues" },
+const properties: { icon: ShieldIconName; label: string }[] = [
+  { icon: "briefcase", label: "Corporate Events" },
+  { icon: "home", label: "Private Events" },
+  { icon: "mic", label: "Concerts" },
+  { icon: "festival", label: "Festivals" },
+  { icon: "sports", label: "Sporting Events" },
+  { icon: "community", label: "Community Events" },
+  { icon: "redcarpet", label: "Red Carpet Events" },
+  { icon: "fundraiser", label: "Fundraisers" },
+  { icon: "convention", label: "Conventions" },
+  { icon: "tent", label: "Temporary Venues" },
 ];
 
 const coverageOptions = [
@@ -97,14 +98,12 @@ export default function EventSecurityPage() {
       {/* ===== SECTION 2: REAL-LIFE PROBLEM ===== */}
       <section className={styles.whySection} id="problem">
         <div className="container">
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionTag}>Real-Life Problem</span>
-            <h2 className={styles.sectionTitle}>
-              Coordinating Safety in a <span className={styles.titleAccent}>Dynamic Event Environment</span>
-            </h2>
-          </div>
           <div className={styles.whyGrid}>
             <div className={styles.whyText}>
+              <span className={styles.sectionTag}>Real-Life Problem</span>
+              <h2 className={styles.sectionTitle}>
+                Coordinating Safety in a <span className={styles.titleAccent}>Dynamic Event Environment</span>
+              </h2>
               <p className={styles.bodyText}>
                 Events bring together guests, staff, vendors, parking activity, entry lines, equipment, alcohol service, VIP areas, and crowd movement. Even well-planned events can face unexpected incidents.
               </p>
@@ -113,15 +112,17 @@ export default function EventSecurityPage() {
               </p>
             </div>
             <div className={styles.whyCards}>
-              {[
-                { icon: "🎫", title: "Access & Entrances", desc: "Managing lines, ticket checking, and bag screening to prevent unauthorized entry." },
-                { icon: "👥", title: "Crowd Pressures", desc: "Handling large crowds, preventing bottlenecks, and ensuring safe flow near stages and exits." },
-                { icon: "👑", title: "Restricted Access", desc: "Securing backstage, vendor load-in docks, and VIP lounges from general access." },
-                { icon: "🚨", title: "Unexpected Incidents", desc: "Quickly resolving guest disputes, alcohol-related issues, or medical emergencies." },
-              ].map((c) => (
+              {(
+                [
+                  { icon: "ticket", title: "Access & Entrances", desc: "Managing lines, ticket checking, and bag screening to prevent unauthorized entry." },
+                  { icon: "crowd", title: "Crowd Pressures", desc: "Handling large crowds, preventing bottlenecks, and ensuring safe flow near stages and exits." },
+                  { icon: "vip", title: "Restricted Access", desc: "Securing backstage, vendor load-in docks, and VIP lounges from general access." },
+                  { icon: "alert", title: "Unexpected Incidents", desc: "Quickly resolving guest disputes, alcohol-related issues, or medical emergencies." },
+                ] as { icon: ShieldIconName; title: string; desc: string }[]
+              ).map((c) => (
                 <div key={c.title} className={styles.whyCard}>
                   <div className={styles.whyCardIconWrapper}>
-                    <span className={styles.whyCardIcon}>{c.icon}</span>
+                    <ShieldIcon name={c.icon} size={38} className={styles.whyCardIcon} />
                   </div>
                   <div className={styles.whyCardContent}>
                     <h3 className={styles.whyCardTitle}>{c.title}</h3>
@@ -227,7 +228,9 @@ export default function EventSecurityPage() {
                 "Flexible staffing for small or large events",
               ].map((benefit, idx) => (
                 <div key={idx} className={styles.opsFeatureItem}>
-                  <span className={styles.opsFeatureIcon}>🛡️</span>
+                  <span className={styles.opsFeatureIcon}>
+                    <ShieldIcon name="check" size={26} />
+                  </span>
                   <span className={styles.opsFeatureLabel}>{benefit}</span>
                 </div>
               ))}
@@ -249,7 +252,9 @@ export default function EventSecurityPage() {
             {situations.map((sit, index) => (
               <div key={index} className={styles.situationCard}>
                 <div className={styles.situationHeader}>
-                  <span className={styles.situationIcon}>{sit.icon}</span>
+                  <span className={styles.situationIcon}>
+                    <ShieldIcon name={sit.icon} size={38} />
+                  </span>
                   <h3 className={styles.situationTitle}>{sit.title}</h3>
                 </div>
                 <p className={styles.situationDesc}>{sit.desc}</p>
@@ -274,7 +279,9 @@ export default function EventSecurityPage() {
           <div className={styles.propertiesGrid}>
             {properties.map((prop, idx) => (
               <div key={idx} className={styles.propertyCard}>
-                <div className={styles.propertyIcon}>{prop.icon}</div>
+                <div className={styles.propertyIcon}>
+                  <ShieldIcon name={prop.icon} size={42} />
+                </div>
                 <span className={styles.propertyLabel}>{prop.label}</span>
               </div>
             ))}
